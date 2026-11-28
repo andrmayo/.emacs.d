@@ -35,13 +35,13 @@
   :which-key "latex preview all")
 
 (defun org-fill-buffer ()
-  "Fill the buffer, skipping src/example/export/comment blocks and tables."
+  "Fill the buffer, skipping keyword lines and src/example/export/comment blocks and tables."
   (interactive)
   (save-excursion
     (let ((case-fold-search t)
           (begin-re "^[ \t]*#\\+begin_\\(?:src\\|example\\|export\\|comment\\)")
           (end-re "^[ \t]*#\\+end_\\(?:src\\|example\\|export\\|comment\\)")
-          (skip-re "^[ \t]*\\(?:|\\|#\\+tblfm:\\)")
+          (skip-re "^[ \t]*\\(?:|\\|#\\+\\)")
           (in-block nil)
           (start nil)
           regions)
@@ -89,12 +89,18 @@
   "w" #'org-toggle-window-wrap
   :which-key "toggle window-width wrap")
 
+(local-leader-def
+  :keymaps 'org-mode-map
+  "h" '(:ignore t :which-key "html")
+  "hh" '(org-html-export-to-html :which-key "export to html"))
+
 (setq org-agenda-files '("~/org/agenda.org"
                          "~/org/projects.org"))
 
 (leader-def
   "a" '(:ignore t :which-key "agenda")
   "aa" 'org-agenda)
+
 
 (provide 'org-config)
 ;;; org-config.el ends here
